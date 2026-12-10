@@ -7,4 +7,6 @@ export const site = {
    * prowadzą do sekcji CTA zamiast do nieistniejącej kotwicy.
    */
   signupUrl: '#start',
-} as const;
+  /** Adres produkcyjny — włącza absolutne `canonical` i `og:url`. */
+  url: undefined as string | undefined,
+};

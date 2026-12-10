@@ -1,24 +1,26 @@
 # Nexora
 
-Statyczna strona w [Astro](https://astro.build): HTML generowany przy buildzie, zero JS na starcie
-(poza kilkoma liniami zamykającymi menu mobilne).
+Landing page w [Preact](https://preactjs.com) + [Vite](https://vite.dev). HTML jest prerenderowany
+przy buildzie (`@preact/preset-vite`), więc strona działa i indeksuje się bez JS — na kliencie
+Preact tylko hydratuje gotowy markup (menu mobilne).
 
     bun install
     bun dev          # serwer deweloperski
-    bun run build    # wynik w dist/
+    bun run build    # wynik w dist/ (z prerenderem)
     bun run preview  # podgląd builda
     bun run typecheck
 
 ## Struktura
 
-- `src/pages/index.astro` — skład strony
-- `src/layouts/Base.astro` — `<head>`, meta/OG, font, skip-link
-- `src/components/*.astro` — sekcje ze stylami w zakresie komponentu
-- `src/styles/global.css` — tokeny (`:root`) i współdzielone klasy (`.button`, `.eyebrow`, …)
-- `src/site.ts` — nazwa, opis i adres rejestracji (`signupUrl`)
+- `index.html` — szablon dokumentu (stałe meta, skip-link, `#app`)
+- `src/main.tsx` — hydratacja + `prerender()` (tytuł, meta/OG, preload fontu)
+- `src/App.tsx` — skład strony
+- `src/components/*.tsx` + `*.module.css` — sekcje ze stylami w zakresie komponentu (CSS Modules)
+- `src/styles/global.css` — tokeny (`:root`) i współdzielone klasy (`.button`, `.eyebrow`, `.section-heading`, …)
+- `src/site.ts` — nazwa, opis, adres rejestracji (`signupUrl`) i produkcyjny (`url`)
 
 ## Do uzupełnienia
 
 - `signupUrl` w `src/site.ts` — na razie prowadzi do sekcji CTA (`#start`).
-- `site` w `astro.config.mjs` — włącza absolutne `canonical` i `og:url`.
+- `url` w `src/site.ts` — włącza absolutne `canonical` i `og:url`.
 - Obraz `og:image` (1200×630), jeśli potrzebne są podglądy linków z grafiką.

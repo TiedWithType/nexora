@@ -1,0 +1,12 @@
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--border-accent);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 80% 0%, var(--primary-glow), transparent 55%), var(--surface);
+}
+.title { max-width: 18ch; margin-block: .75rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.055em; }

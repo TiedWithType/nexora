@@ -1,0 +1,34 @@
+.dashboard {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.7rem, 2vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, var(--surface-2), var(--surface-deep));
+  box-shadow: 0 2rem 6rem #0008;
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.dots {
+  display: flex;
+  gap: .35rem;
+  & span { width: .6rem; aspect-ratio: 1; border-radius: 50%; background: var(--dot); }
+}
+.label { font-size: .75rem; }
+.content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding-top: 1rem; }
+.panel {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: var(--surface-3);
+  & strong { display: block; margin-top: .5rem; font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.05em; }
+}
+.change { color: var(--success); font-size: .7rem; }
+.chart { grid-column: 1 / -1; }
+.bars {
+  display: flex;
+  align-items: end;
+  gap: clamp(.3rem, 1vw, .7rem);
+  height: 8rem;
+  margin-top: 1rem;
+  & span { flex: 1; height: var(--h); border-radius: .35rem .35rem 0 0; background: linear-gradient(to top, var(--primary), var(--primary-light)); }
+}

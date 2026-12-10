@@ -68,6 +68,13 @@
   .section { padding-block: var(--space-section); }
   .muted { color: var(--muted); }
 
+  /* Nagłówek sekcji: eyebrow + h2 + lead (Features, How it works, FAQ) */
+  .section-heading {
+    margin-bottom: 3rem;
+    & h2 { max-width: 15ch; margin-block: 1rem; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.055em; }
+    & p { max-width: 55ch; }
+  }
+
   .skip-link {
     position: fixed;
     top: .75rem;
