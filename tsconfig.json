@@ -1,12 +1,5 @@
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "Preserve",
-    "moduleResolution": "Bundler",
-    "lib": ["ESNext", "DOM"],
-    "types": [],
-    "strict": true,
-    "noEmit": true
-  },
-  "include": ["src"]
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
 }

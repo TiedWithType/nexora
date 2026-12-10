@@ -1,0 +1,16 @@
+---
+import { site } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container inner">
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">N</span>nexora</a>
+    <small class="muted">© {year} {site.name}. All rights reserved.</small>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: 3rem; border-top: 1px solid var(--border); }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  small { font-size: .8rem; }
+</style>

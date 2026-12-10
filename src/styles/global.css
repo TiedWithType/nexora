@@ -1,64 +1,86 @@
-/* Wspólny dla dokumentu i wszystkich shadow rootów */
-@layer base, components;
+@layer reset, base;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul { margin: 0; }
+  ul[role="list"] { padding: 0; list-style: none; }
+}
 
 @layer base {
   :root {
     color-scheme: dark;
+
     --bg: #090b13;
     --surface: #111522;
     --surface-2: #171c2d;
     --surface-3: #141a29;
+    --surface-deep: #0d111d;
     --border: #252b3e;
+    --border-accent: #49416e;
     --text: #f5f6ff;
     --muted: #929ab2;
-    --primary: #8272ff;
-    --primary-hover: #9588ff;
+    --dot: #444c65;
+    --success: #70d9ac;
+
+    /* biały tekst na --primary: 4.92:1, na --primary-hover: 6.09:1 (WCAG AA) */
+    --primary: #6a58f0;
+    --primary-hover: #5b48e0;
     --primary-light: #a99eff;
+    --primary-glow: #6a58f044;
+    --primary-tint: #28234d;
+    --on-primary: #fff;
+
     --radius: 1.25rem;
     --page: 76rem;
     --gutter: clamp(1rem, 5vw, 2.5rem);
+    --header-height: 5rem;
     --space-section: clamp(4rem, 9vw, 8rem);
+    --font: "Quicksand Variable", system-ui, sans-serif;
   }
-
-  *, *::before, *::after { box-sizing: border-box; }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
     -webkit-tap-highlight-color: transparent;
     @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
   }
 
   body {
-    margin: 0;
     min-width: 20rem;
     background: var(--bg);
     color: var(--text);
-    font-family: "Quicksand", sans-serif;
+    font-family: var(--font);
     line-height: 1.6;
   }
 
   a {
     color: inherit;
     text-decoration: none;
-    &:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 4px; }
   }
+
+  :focus-visible { outline: 2px solid var(--primary-light); outline-offset: 4px; }
 
   .container {
     width: min(100% - 2 * var(--gutter), var(--page));
     margin-inline: auto;
   }
 
-  /* Miejsce dla jeszcze niezaładowanych komponentów */
-  :not(:defined) { display: block; }
-  nx-header:not(:defined) { min-height: 5rem; }
-  nx-hero:not(:defined) { min-height: 100svh; }
-  nx-stats:not(:defined) { min-height: 12rem; }
-  nx-features:not(:defined) { min-height: 60rem; }
-  nx-cta:not(:defined) { min-height: 20rem; }
-  nx-footer:not(:defined) { min-height: 10rem; }
-
   .section { padding-block: var(--space-section); }
   .muted { color: var(--muted); }
+
+  .skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 100;
+    padding: .6rem 1rem;
+    border-radius: .6rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+    translate: 0 -200%;
+    &:focus-visible { translate: 0; }
+  }
 
   .eyebrow {
     display: inline-flex;
@@ -96,7 +118,7 @@
     aspect-ratio: 1;
     border-radius: .7rem;
     background: var(--primary);
-    color: white;
+    color: var(--on-primary);
   }
 
   .button {
@@ -113,13 +135,21 @@
     transition: translate .2s, background .2s;
 
     &:hover { translate: 0 -2px; }
+    @media (prefers-reduced-motion: reduce) {
+      transition: background .2s;
+      &:hover { translate: none; }
+    }
   }
 
   .button-primary {
-    color: white;
+    color: var(--on-primary);
     background: var(--primary);
     &:hover { background: var(--primary-hover); }
   }
 
-  .button-secondary { border-color: var(--border); background: var(--surface); }
+  .button-secondary {
+    border-color: var(--border);
+    background: var(--surface);
+    &:hover { background: var(--surface-2); }
+  }
 }
