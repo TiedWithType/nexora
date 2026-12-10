@@ -1,3 +1,11 @@
 .footer { padding-block: 3rem; border-top: 1px solid var(--border); }
 .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.copy { font-size: .8rem; }
+.about { display: grid; gap: .75rem; & p { font-size: .85rem; } }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  & a { color: var(--muted); font-size: .875rem; font-weight: 600; transition: color .2s; }
+  & a:is(:hover, :focus-visible) { color: var(--text); }
+}
+.copy { flex-basis: 100%; font-size: .8rem; }

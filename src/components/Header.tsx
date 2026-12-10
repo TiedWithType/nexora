@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { site } from '../site';
+import { sections } from '../nav';
 import s from './Header.module.css';
-
-const links = [{ href: '#features', label: 'Features' }];
 
 export function Header() {
   const menu = useRef<HTMLElement>(null);
@@ -34,7 +33,7 @@ export function Header() {
           <span /><span /><span />
         </button>
         <nav id="menu" ref={menu} class={s.nav} popover="auto" aria-label="Main navigation" onClick={onNavClick}>
-          {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+          {sections.map(({ href, label }) => <a href={href}>{label}</a>)}
           <a class={s.cta} href={site.signupUrl}>Get started →</a>
         </nav>
       </div>

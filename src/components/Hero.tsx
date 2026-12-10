@@ -11,7 +11,7 @@ export function Hero() {
         <p class={`muted ${s.description}`}>{site.description}</p>
         <div class={s.actions}>
           <a href={site.signupUrl} class="button button-primary">Start for free →</a>
-          <a href="#features" class="button button-secondary">Explore features</a>
+          <a href="#how" class="button button-secondary">See how it works</a>
         </div>
         <p class={`muted ${s.note}`}>Free plan with no time limit · No credit card required</p>
       </div>
