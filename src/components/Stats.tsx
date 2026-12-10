@@ -1,10 +1,10 @@
 import s from './Stats.module.css';
 
 const stats = [
-  { value: '12k+', label: 'Active users' },
-  { value: '98%', label: 'Satisfaction' },
-  { value: '40+', label: 'Integrations' },
-  { value: '24/7', label: 'Support' },
+  { value: '12k+', label: 'People working in Nexora' },
+  { value: '98%', label: 'Would recommend us' },
+  { value: '40+', label: 'Ready-made integrations' },
+  { value: '24/7', label: 'Support from real people' },
 ];
 
 export function Stats() {
