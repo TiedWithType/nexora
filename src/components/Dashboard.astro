@@ -1,0 +1,67 @@
+---
+const metrics = [
+  { label: 'Total projects', value: '248', change: '12.8%' },
+  { label: 'Productivity', value: '94.2%', change: '8.4%' },
+];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const weekly = [35, 55, 45, 75, 60, 90, 80];
+const summary = days.map((day, i) => `${day} ${weekly[i]}%`).join(', ');
+---
+<figure class="dashboard" aria-label="Workspace dashboard preview">
+  <div class="top">
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="label muted">Workspace overview</span>
+  </div>
+  <div class="content">
+    {metrics.map(({ label, value, change }) => (
+      <div class="panel">
+        <span class="label muted">{label}</span>
+        <strong>{value}</strong>
+        <span class="change"><span aria-hidden="true">↑</span> up {change}</span>
+      </div>
+    ))}
+    <div class="panel chart">
+      <span class="label muted">Weekly performance</span>
+      <div class="bars" role="img" aria-label={`Weekly performance: ${summary}`}>
+        {weekly.map((value) => <span style={`--h: ${value}%`}></span>)}
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .dashboard {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(.7rem, 2vw, 1.25rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, var(--surface-2), var(--surface-deep));
+    box-shadow: 0 2rem 6rem #0008;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .dots {
+    display: flex;
+    gap: .35rem;
+    & span { width: .6rem; aspect-ratio: 1; border-radius: 50%; background: var(--dot); }
+  }
+  .label { font-size: .75rem; }
+  .content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding-top: 1rem; }
+  .panel {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    background: var(--surface-3);
+    & strong { display: block; margin-top: .5rem; font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.05em; }
+  }
+  .change { color: var(--success); font-size: .7rem; }
+  .chart { grid-column: 1 / -1; }
+  .bars {
+    display: flex;
+    align-items: end;
+    gap: clamp(.3rem, 1vw, .7rem);
+    height: 8rem;
+    margin-top: 1rem;
+    & span { flex: 1; height: var(--h); border-radius: .35rem .35rem 0 0; background: linear-gradient(to top, var(--primary), var(--primary-light)); }
+  }
+</style>

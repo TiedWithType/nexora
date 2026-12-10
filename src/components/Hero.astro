@@ -1,0 +1,33 @@
+---
+import Dashboard from './Dashboard.astro';
+import { site } from '../site';
+---
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="content">
+    <span class="eyebrow">The future of productivity</span>
+    <h1 id="hero-title">Your work.<br />Your <span class="accent">flow.</span></h1>
+    <p class="description muted">{site.description}</p>
+    <div class="actions">
+      <a href={site.signupUrl} class="button button-primary">Start for free →</a>
+      <a href="#features" class="button button-secondary">Explore features</a>
+    </div>
+    <p class="note muted">No credit card required · Free forever plan</p>
+  </div>
+  <Dashboard />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 5rem);
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+  .content { max-width: 39rem; }
+  h1 { margin-block: 1.25rem; font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: .99; letter-spacing: -.075em; }
+  .accent { color: var(--primary-light); }
+  .description { max-width: 48ch; font-size: clamp(1rem, 1.5vw, 1.125rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .note { margin-top: 1.5rem; font-size: .8rem; }
+</style>

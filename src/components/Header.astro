@@ -1,0 +1,136 @@
+---
+import { site } from '../site';
+
+const links = [
+  { href: '#features', label: 'Features' },
+];
+---
+<header class="header">
+  <div class="container inner">
+    <a class="brand" href="/" aria-label={`${site.name} — home`}><span class="brand-icon" aria-hidden="true">N</span>nexora</a>
+    <button class="toggle" type="button" popovertarget="menu" aria-label="Navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" popover aria-label="Main navigation">
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+      <a class="cta" href={site.signupUrl}>Get started →</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('menu')!;
+  const mobile = matchMedia('(width <= 48rem)');
+  const close = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+
+  // Zamknij menu po wyborze linku oraz po przejściu do układu desktopowego,
+  // gdzie otwarty popover zostałby w top layer i rozbił nawigację.
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) close();
+  });
+  mobile.addEventListener('change', ({ matches }) => { if (!matches) close(); });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--header-height);
+  }
+
+  .toggle { display: none; }
+
+  /* Desktop: popover działa jak zwykła nawigacja */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(.8rem, 2vw, 1.6rem);
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+
+    & a {
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 600;
+      transition: color .2s;
+      &:is(:hover, :focus-visible) { color: var(--text); }
+    }
+
+    & .cta {
+      padding: .65rem 1rem;
+      border-radius: .7rem;
+      color: var(--on-primary);
+      background: var(--primary);
+      transition: background .2s;
+      &:is(:hover, :focus-visible) { color: var(--on-primary); background: var(--primary-hover); }
+    }
+  }
+
+  @media (width <= 48rem) {
+    .toggle {
+      display: grid;
+      place-content: center;
+      gap: 5px;
+      width: 2.9rem;
+      height: 2.9rem;
+      border: 1px solid var(--border);
+      border-radius: .8rem;
+      background: var(--surface);
+      cursor: pointer;
+
+      & span { width: 1.2rem; height: 2px; border-radius: 2px; background: var(--text); }
+    }
+
+    nav {
+      display: none;
+      position: fixed;
+      inset: var(--header-height) var(--gutter) auto;
+      width: auto; /* nadpisuje domyślne width: fit-content popovera */
+      height: auto;
+      padding: .6rem;
+      gap: .25rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--surface);
+      box-shadow: 0 1.5rem 4rem #0009;
+
+      /* stan zamknięty: poza ekranem */
+      translate: calc(100% + var(--gutter)) 0;
+      opacity: 0;
+      transition:
+        translate .3s ease,
+        opacity .3s ease,
+        overlay .3s allow-discrete,
+        display .3s allow-discrete;
+
+      &:popover-open {
+        display: grid;
+        translate: 0;
+        opacity: 1;
+
+        @starting-style { translate: calc(100% + var(--gutter)) 0; opacity: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) { transition: none; }
+
+      & a { padding: .75rem .85rem; border-radius: .6rem; font-size: .9rem; }
+      & a:is(:hover, :focus-visible) { background: var(--surface-2); }
+      & .cta { margin-top: .35rem; text-align: center; }
+    }
+  }
+</style>
